@@ -16,5 +16,15 @@
   "description": "Steam-style 16:9 shell for the Granblue Fantasy browser version. Display only: no gameplay automation, no network requests, no data collection.",
   "manifest_version": 3,
   "name": "GBF Steam Layout",
-  "version": "1.0.0"
+  "version": "1.2.0",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/cloud.png"
+      ],
+      "matches": [
+        "https://game.granbluefantasy.jp/*"
+      ]
+    }
+  ]
 }

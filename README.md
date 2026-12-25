@@ -47,6 +47,12 @@ extension in `chrome://extensions` and refresh the game.
 
 Open `chrome://extensions` and click **Remove** on "GBF Steam Layout".
 
+## Assets
+
+`assets/cloud.png` is an original cloud layer generated for this project
+(soft blurred ellipses, no third-party imagery), released under the same
+CC BY-SA 4.0 terms as the rest of the project.
+
 ## Credits
 
 Compact-mode selectors adapted from

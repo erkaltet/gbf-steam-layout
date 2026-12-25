@@ -59,6 +59,34 @@
     <textarea class="gbfsl-notes" id="gbfsl-notes" placeholder="Spark plan, grids to finish, crew notes..."></textarea>
     <p class="gbfsl-sub">Notes stay in this browser only.</p>`;
 
+
+  const cloud = document.createElement("div");
+  cloud.style.cssText = "position:fixed;inset:0;z-index:0;pointer-events:none;background:url(" + chrome.runtime.getURL("assets/cloud.png") + ") center/cover no-repeat;opacity:.9;";
+  document.body.appendChild(cloud);
+  const islands = document.createElement("div");
+  islands.className = "gbfsl-islands";
+  islands.innerHTML = `<svg viewBox="0 0 400 160" preserveAspectRatio="none"><path d="M20 60 Q90 20 170 55 Q230 80 180 95 L120 150 L95 100 Q30 95 20 60Z" fill="rgba(120,160,190,.28)"/><path d="M250 45 Q320 15 380 45 Q395 70 340 80 L300 125 L285 82 Q245 72 250 45Z" fill="rgba(120,160,190,.22)"/></svg>`;
+  islands.style.cssText = "position:fixed;left:0;right:0;bottom:4%;height:180px;z-index:0;opacity:.8;pointer-events:none;";
+  islands.querySelector("svg").style.cssText = "width:100%;height:100%;display:block;";
+  document.body.appendChild(islands);
+  const rail = document.createElement("nav");
+  rail.className = "gbfsl-rail";
+  const icon = (path) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+  rail.innerHTML = `
+    <a title="News" target="_blank" rel="noopener" href="https://granbluefantasy.jp/en/news/">${icon('<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7"/>')}</a>
+    <a title="GBF Wiki" target="_blank" rel="noopener" href="https://gbf.wiki/">${icon('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>')}</a>
+    <button type="button" title="Compact mode" data-rail="compact">${icon('<path d="M4 6h16M4 12h16M4 18h10"/>')}</button>
+    <button type="button" title="Notes" data-rail="notes">${icon('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/>')}</button>
+    <button type="button" title="Steam layout on/off (Alt+S)" data-rail="toggle">${icon('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/>')}</button>`;
+  document.body.appendChild(rail);
+  rail.querySelector('[data-rail="compact"]').addEventListener("click", () => left.querySelector("#gbfsl-compact")?.click());
+  rail.querySelector('[data-rail="notes"]').addEventListener("click", () => {
+    const notes = right.querySelector(".gbfsl-notes");
+    right.scrollTo({ top: right.scrollHeight, behavior: "smooth" });
+    notes.focus();
+  });
+  rail.querySelector('[data-rail="toggle"]').addEventListener("click", () => toggle.click());
+
   const toggle = document.createElement("button");
   toggle.id = "gbfsl-toggle";
   toggle.type = "button";
@@ -66,7 +94,7 @@
   let effectiveScale = scale;
   function apply() {
     const battle = /^#raid(_multi)?\//.test(location.hash);
-    effectiveScale = battle ? Math.min(2.4, scale * 1.45) : scale;
+    effectiveScale = battle ? Math.max(1, Math.min(1.6, window.innerHeight / 600)) : scale;
     document.documentElement.classList.toggle("gbfsl-battle", on && battle);
     document.documentElement.classList.toggle("gbfsl-on", on);
     document.documentElement.classList.toggle("gbfsl-compact", on && compact);
@@ -77,6 +105,9 @@
     const hidePanels = !on || document.documentElement.classList.contains("gbfsl-battle");
     left.style.display = hidePanels ? "none" : "";
     right.style.display = hidePanels ? "none" : "";
+    rail.style.display = hidePanels ? "none" : "";
+    islands.style.display = hidePanels ? "none" : "";
+    cloud.style.display = hidePanels ? "none" : "";
     toggle.textContent = on ? "Steam layout: ON" : "Steam layout: OFF";
     // When off, the panel is hidden, so float the toggle on the body instead.
     if (document.body && toggle.isConnected) {
@@ -129,14 +160,14 @@
     }
     const lines = parts.join("\n").split("\n").map((x) => x.trim()).filter(Boolean)
       .filter((x) => x !== "Stats");
-    if (!lines.length) {
+    if (!(lines.length >= 3 || lines.some((l) => /Rank\s*\d+|lvl\s*\d+|Crew/i.test(l)))) {
       const cached = localStorage.getItem("gbfsl-status-html");
       if (cached && box.innerHTML !== cached) box.innerHTML = cached;
       return;
     }
     const rows = [];
     for (let i = 0; i < lines.length; i++) {
-      if ((lines[i] === "Rank" || lines[i] === "Class lvl") && lines[i + 1]) {
+      if ((lines[i] === "Rank" || lines[i] === "Class lvl") && /^\d+$/.test(lines[i + 1] || "")) {
         rows.push([lines[i], lines[++i]]);
       } else if (i === lines.length - 1 && lines.length > 4) {
         rows.push(["Location", lines[i]]);
