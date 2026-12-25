@@ -1,0 +1,200 @@
+/* GBF Steam Layout prototype — display only */
+:root {
+  --gbfsl-scale: 1.8;
+  --gbfsl-panel: rgba(205, 226, 238, 0.97);
+  --gbfsl-panel-border: rgba(91, 130, 155, 0.45);
+  --gbfsl-text: #24455e;
+  --gbfsl-muted: #5d7d94;
+  --gbfsl-accent: #2f7fa8;
+}
+
+html.gbfsl-on body {
+  background:
+    radial-gradient(1100px 620px at 50% -10%, rgba(255, 255, 255, 0.75), transparent 62%),
+    radial-gradient(900px 560px at 8% 110%, rgba(125, 190, 225, 0.35), transparent 60%),
+    linear-gradient(160deg, #d9ecf5 0%, #b9d6e6 48%, #9fc3d8 100%) !important;
+  min-height: 100vh;
+}
+
+/* Hide Mobage's own left sidebar strip */
+html.gbfsl-on body.jssdk > div:first-child > div:first-child {
+  display: none !important;
+}
+
+/* Hide the game's right icon submenu; the right panel replaces it */
+html.gbfsl-on #submenu {
+  display: none !important;
+}
+
+/* Center + scale the 320px game column */
+html.gbfsl-on #mobage-game-container,
+html.gbfsl-on #gree-game-container {
+  position: absolute !important;
+  top: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) scale(var(--gbfsl-scale));
+  transform-origin: top center;
+  box-shadow: 0 0 0 1px rgba(147, 197, 253, 0.22), 0 24px 80px rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+.gbfsl-panel {
+  position: fixed;
+  top: 0;
+  height: 100vh;
+  width: min(500px, calc((100vw - (330px * var(--gbfsl-scale))) / 2));
+  min-width: 0;
+  overflow: hidden auto;
+  box-sizing: border-box;
+  padding: 22px 18px 90px;
+  color: var(--gbfsl-text);
+  background: var(--gbfsl-panel);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  z-index: 2147483000;
+  scrollbar-width: none;
+}
+.gbfsl-panel::-webkit-scrollbar { display: none; }
+.gbfsl-left { left: 0; border-right: 1px solid var(--gbfsl-panel-border); }
+.gbfsl-right { right: 0; border-left: 1px solid var(--gbfsl-panel-border); }
+@media (max-width: 1180px) { .gbfsl-panel { display: none; } }
+
+.gbfsl-title {
+  font-size: 13px; letter-spacing: 0.22em; color: var(--gbfsl-accent);
+  margin: 2px 0 4px; font-weight: 700;
+}
+.gbfsl-heading { font-size: 24px; line-height: 1.15; margin: 0 0 18px; font-weight: 700; }
+.gbfsl-section {
+  font-size: 11px; letter-spacing: 0.18em; color: var(--gbfsl-muted);
+  margin: 22px 0 10px; font-weight: 700;
+}
+.gbfsl-nav { display: grid; gap: 8px; }
+.gbfsl-nav a, .gbfsl-btn {
+  display: block; padding: 11px 13px; border-radius: 10px;
+  border: 1px solid rgba(91, 130, 155, 0.35);
+  background: rgba(244, 250, 253, 0.88); color: var(--gbfsl-text);
+  text-decoration: none; font-size: 14px; cursor: pointer; text-align: left;
+}
+.gbfsl-nav a:hover, .gbfsl-btn:hover { background: rgba(165, 216, 240, 0.9); }
+.gbfsl-status {
+  white-space: pre-wrap; word-break: break-word; font-size: 13px; line-height: 1.55;
+  padding: 13px; border-radius: 10px; background: rgba(246, 241, 231, 0.95);
+  border: 1px solid rgba(120, 105, 82, 0.35); min-height: 72px;
+}
+.gbfsl-clock { font-size: 30px; font-weight: 700; line-height: 1; }
+.gbfsl-sub { color: var(--gbfsl-muted); font-size: 13px; line-height: 1.5; }
+.gbfsl-banners { display: grid; gap: 10px; }
+.gbfsl-banners img { width: 100%; border-radius: 10px; display: block; }
+.gbfsl-notes {
+  width: 100%; min-height: 130px; box-sizing: border-box; resize: vertical;
+  border-radius: 10px; border: 1px solid rgba(91, 130, 155, 0.35);
+  background: rgba(244, 250, 253, 0.92); color: var(--gbfsl-text);
+  padding: 11px; font: 13px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+.gbfsl-row { display: flex; gap: 8px; }
+.gbfsl-row .gbfsl-btn { flex: 1; text-align: center; }
+#gbfsl-toggle {
+  border: 1px solid var(--gbfsl-panel-border); border-radius: 999px;
+  background: rgba(244, 250, 253, 0.95); color: var(--gbfsl-text);
+  padding: 8px 13px; font: 600 12px "Segoe UI", system-ui, sans-serif; cursor: pointer;
+  margin: 0 0 4px;
+}
+
+/* Compact mode (toggle in left panel). Selectors adapted from
+   Granblue Fantasy Enhancements by MetalTxus / jesuscc1993 (CC BY-SA 4.0). */
+/* Crate: reward grid instead of tall rows */
+html.gbfsl-compact .prt-present .list-innner-present,
+html.gbfsl-compact .prt-present .list-innner-history {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px 5px;
+  margin: 0 14px;
+}
+html.gbfsl-compact .prt-present .lis-present {
+  background: none !important;
+  margin: 0 !important;
+  position: relative;
+}
+html.gbfsl-compact .prt-present .lis-present .prt-right-box .txt-present-name,
+html.gbfsl-compact .prt-present .lis-present .prt-right-box .txt-present-description,
+html.gbfsl-compact .prt-present .lis-present .prt-right-box .prt-info-box,
+html.gbfsl-compact .prt-present .lis-present .prt-right-box .prt-date-and-btn {
+  display: none !important;
+}
+/* Gray out equipped items and already-owned spark characters */
+html.gbfsl-compact .btn-item.equipped,
+html.gbfsl-compact .btn-lis-item.equipped,
+html.gbfsl-compact .lis-item.equipped,
+html.gbfsl-compact .lis-weapon.equipped,
+html.gbfsl-compact .lis-get-npc.already {
+  filter: grayscale(.5) brightness(.66);
+}
+/* Tighter generic lists */
+html.gbfsl-compact .lis-item,
+html.gbfsl-compact .lis-weapon,
+html.gbfsl-compact .lis-npc,
+html.gbfsl-compact .lis-summon,
+html.gbfsl-compact .lis-raid,
+html.gbfsl-compact .lis-supporter {
+  margin-bottom: 2px !important;
+}
+/* Support summons: slightly smaller rows */
+html.gbfsl-compact .prt-supporter-list .lis-supporter {
+  transform: scale(.94);
+  transform-origin: left top;
+  margin-bottom: -6px !important;
+}
+/* Hide scrollbars inside the game column */
+html.gbfsl-compact #mobage-game-container ::-webkit-scrollbar,
+html.gbfsl-compact #gree-game-container ::-webkit-scrollbar {
+  display: none;
+}
+
+/* Steam-version color polish: pale sky panels, parchment cards, serif heads */
+.gbfsl-panel {
+  background: linear-gradient(180deg, #dceef6 0%, #c3dcea 55%, #aecfe2 100%);
+}
+.gbfsl-heading, .gbfsl-clock {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #2e5f7d;
+}
+.gbfsl-title { color: #3d84ad; }
+.gbfsl-section {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; letter-spacing: 0.04em; text-transform: none;
+  color: #2e5f7d; text-align: center;
+}
+.gbfsl-status {
+  background: linear-gradient(180deg, #f7f2e6, #efe7d6);
+  border: 1px solid #9a8a6d;
+  color: #4a3f30;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.55), 0 4px 14px rgba(70,90,110,.18);
+}
+.gbfsl-nav a, .gbfsl-btn, #gbfsl-toggle {
+  background: linear-gradient(180deg, #f4fafd, #d9ecf6);
+  border-color: #7fa8bf;
+  color: #2e5f7d;
+}
+.gbfsl-nav a:hover, .gbfsl-btn:hover { background: linear-gradient(180deg, #ffffff, #bfe2f2); }
+.gbfsl-notes { background: rgba(247,242,230,.95); border-color: #9a8a6d; color: #4a3f30; }
+
+/* Fit Stats + Menu + Display in one screen height */
+.gbfsl-panel { padding: 16px 18px 40px; }
+.gbfsl-heading { font-size: 22px; margin-bottom: 10px; }
+.gbfsl-section { margin: 16px 0 8px; }
+.gbfsl-status { font-size: 12.5px; line-height: 1.45; min-height: 0; }
+.gbfsl-nav { grid-template-columns: 1fr 1fr; }
+.gbfsl-nav a { padding: 9px 11px; font-size: 13px; }
+
+/* Stats rows like the Steam panel */
+.gbfsl-status { white-space: normal; }
+.gbfsl-stat-row {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 7px 2px; border-bottom: 1px solid rgba(122,105,82,.28);
+}
+.gbfsl-stat-row:last-child { border-bottom: 0; }
+.gbfsl-stat-row b { font-weight: 700; }
+
+/* Battle focus: dark stage, panels hidden, game scaled up */
+html.gbfsl-on.gbfsl-battle body {
+  background: radial-gradient(1000px 600px at 50% 0%, #2a1c14, #0d0906 70%) !important;
+}

@@ -1,0 +1,20 @@
+{
+  "content_scripts": [
+    {
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "https://game.granbluefantasy.jp/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "Steam-style 16:9 shell for the Granblue Fantasy browser version. Display only: no gameplay automation, no network requests, no data collection.",
+  "manifest_version": 3,
+  "name": "GBF Steam Layout",
+  "version": "1.0.0"
+}
